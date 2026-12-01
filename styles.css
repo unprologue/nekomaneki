@@ -1690,6 +1690,11 @@ details p {
   line-height: 1.9;
 }
 
+details p a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 @media (max-width: 960px) {
   .story-layout,
   .about-layout,

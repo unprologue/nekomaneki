@@ -15,6 +15,11 @@ www.nekomaneki.jp — UNPROLOGUE株式会社の招き猫ブランド「NEKOMANEK
 - `shopify-config.js` — Shopify 接続設定（ストアドメイン、Storefront トークン、S/M/L の商品 ID、ログイン URL）。トークンと商品 ID が空の間は、サイズカードは「Coming soon」のまま
 - `tokushoho.html` / `privacy.html` — 法律ページの下書き。【要確認】が残っていて `noindex`、どこからもリンクしていない
 - ヘッダーとフッターは各 HTML に同じものが書かれている。直すときは全ページそろえる
+- AI 検索対策（AIO）用のファイル:
+  - `llms.txt` — AI 向けのサイト要約（ブランド・夢猫・サイズと価格・会社情報）
+  - `robots.txt` — AI のクローラーを含めて全ページの読み取りを許可。`sitemap.xml` はページ一覧
+  - 各ページの `<script type="application/ld+json">` — 会社・ブランド・商品・FAQ などを AI や検索エンジンに伝えるデータ
+  - 価格・サイズ・会社情報・FAQ を変えたら、ページ本文と一緒に `llms.txt` と JSON-LD も直す。ページを足したら `sitemap.xml` にも入れる
 
 ## 本番への反映（重要）
 
