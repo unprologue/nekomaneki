@@ -1592,8 +1592,10 @@ h2 {
   margin: 0 0 1.25rem;
 }
 
+/* Capped at half the photo's width (1600px) so it stays sharp on high-resolution screens */
 .guide-figure img {
   width: 100%;
+  max-width: 800px;
   height: auto;
 }
 
