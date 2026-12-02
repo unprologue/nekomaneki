@@ -1573,6 +1573,56 @@ h2 {
   color: var(--accent-deep);
 }
 
+/* Guide page (guide.html) */
+.page-updated {
+  margin: 1rem 0 0;
+  font-family: var(--font-en);
+  font-weight: 300;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.guide-figure {
+  margin: 0 0 1.25rem;
+}
+
+.guide-figure img {
+  width: 100%;
+  height: auto;
+}
+
+.guide-scenes > div {
+  grid-template-columns: minmax(12.5rem, 14rem) 1fr;
+}
+
+.guide-scenes dt {
+  font-family: var(--font-jp);
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.text-block a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  margin: 0;
+}
+
+.size-header .text-link {
+  color: rgba(255, 247, 240, 0.82);
+}
+
+.size-header .text-link:hover {
+  color: #fbf6f1;
+}
+
 .member-list {
   display: grid;
   gap: 2.4rem;
