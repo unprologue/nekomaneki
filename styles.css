@@ -1583,6 +1583,11 @@ h2 {
   color: var(--muted);
 }
 
+.page-updated a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .guide-figure {
   margin: 0 0 1.25rem;
 }
