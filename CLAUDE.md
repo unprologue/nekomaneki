@@ -21,6 +21,7 @@ www.nekomaneki.jp — UNPROLOGUE株式会社の招き猫ブランド「NEKOMANEK
   - `robots.txt` — AI のクローラーを含めて全ページの読み取りを許可。`sitemap.xml` はページ一覧
   - 各ページの `<script type="application/ld+json">` — 会社・ブランド・商品・FAQ などを AI や検索エンジンに伝えるデータ
   - 価格・サイズ・会社情報・FAQ を変えたら、ページ本文と一緒に `llms.txt` と JSON-LD も直す。ページを足したら `sitemap.xml` にも入れる
+  - `6f456fde844c81e89de10c39ebef7d6f.txt` — IndexNow（Bing などに更新を知らせる仕組み）のキー。消さない。秘密の値ではない
 
 ## 本番への反映（重要）
 
@@ -34,6 +35,14 @@ GitHub `unprologue/nekomaneki` の `main` が本番だが、**プッシュして
    フック URL は `.git/vercel-deploy-hook` に保存する（ユーザーから受け取る）。**公開リポジトリなので、URL をコミット・表示・資料に書かない**
 3. 30秒〜1分後、本番に変更が出たか確認する（`curl "https://www.nekomaneki.jp/...?nc=$RANDOM"` で新しい内容を grep、`last-modified` ヘッダーの変化）
 4. 見た目の変更は、本番をブラウザで PC（1280px）とスマホ（375px）の両方で確認する。横スクロールが出ていないか、読み込めない画像がないかも見る
+5. ページを足したり内容を大きく変えたら、本番に出たあと IndexNow で Bing などに知らせる（`sitemap.xml` の全ページを送る。返事が 200 か 202 なら成功）:
+   ```bash
+   KEY=6f456fde844c81e89de10c39ebef7d6f
+   URLS=$(grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' | python3 -c 'import sys,json; print(json.dumps([l.strip() for l in sys.stdin]))')
+   curl -sS -o /dev/null -w '%{http_code}\n' -X POST https://api.indexnow.org/indexnow \
+     -H 'Content-Type: application/json; charset=utf-8' \
+     -d "{\"host\":\"www.nekomaneki.jp\",\"key\":\"$KEY\",\"keyLocation\":\"https://www.nekomaneki.jp/$KEY.txt\",\"urlList\":$URLS}"
+   ```
 
 Vercel の Deployments にある `cursor/…` ブランチの古いプレビューを Promote / Redeploy しないこと（別のサイトが本番に出る）。
 
