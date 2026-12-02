@@ -22,6 +22,7 @@ www.nekomaneki.jp — UNPROLOGUE株式会社の招き猫ブランド「NEKOMANEK
   - 各ページの `<script type="application/ld+json">` — 会社・ブランド・商品・FAQ などを AI や検索エンジンに伝えるデータ
   - 価格・サイズ・会社情報・FAQ を変えたら、ページ本文と一緒に `llms.txt` と JSON-LD も直す。ページを足したら `sitemap.xml` にも入れる
   - `6f456fde844c81e89de10c39ebef7d6f.txt` — IndexNow（Bing などに更新を知らせる仕組み）のキー。消さない。秘密の値ではない
+  - `google90b765bfcb32047a.html` — Google Search Console の所有権確認ファイル。消すと Search Console が使えなくなる
 
 ## 本番への反映（重要）
 
