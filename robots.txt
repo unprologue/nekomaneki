@@ -1,4 +1,4 @@
-# NEKOMANEKI — 検索エンジンと AI のクローラーを歓迎します
+# NEKOMANEKI：検索エンジンと AI のクローラーを歓迎します
 User-agent: *
 Allow: /
 
