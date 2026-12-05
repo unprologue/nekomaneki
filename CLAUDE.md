@@ -17,6 +17,9 @@ www.nekomaneki.jp — UNPROLOGUE株式会社の招き猫ブランド「NEKOMANEK
 - `shopify-config.js` — Shopify 接続設定（ストアドメイン、Storefront トークン、S/M/L の商品 ID、ログイン URL）。トークンと商品 ID が空の間は、サイズカードは「Coming soon」のまま
 - `tokushoho.html` / `privacy.html` — 法律ページの下書き。【要確認】が残っていて `noindex`、どこからもリンクしていない
 - ヘッダーとフッターは各 HTML に同じものが書かれている。直すときは全ページそろえる
+- 日本語の改行: 文節で改行されるようにしている（「静かに開｜きます。」ではなく「静かに｜開きます。」）。Chrome / Edge は `styles.css` の `word-break: auto-phrase`、Safari / Firefox は `script.js` が `budoux-ja.js`（BudouX の辞書データ。手で編集しない）を読み込んで処理する
+  - 日付・名前・サイズなど、途中で切れてほしくない部分は `<span class="nowrap">10/17〜10/31</span>` のように囲む
+  - HTML の中で文の途中を改行しない（画面では余計なすき間になる）。文の区切りで行を分けたいときは `<br />` を使う
 - AI 検索対策（AIO）用のファイル:
   - `llms.txt` — AI 向けのサイト要約（ブランド・夢猫・サイズと価格・会社情報）
   - `robots.txt` — AI のクローラーを含めて全ページの読み取りを許可。`sitemap.xml` はページ一覧

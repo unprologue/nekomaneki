@@ -35,6 +35,47 @@ body {
   font-family: var(--font-jp);
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
+  /* Line breaks: Japanese breaks between phrases (文節), not inside words (Chrome/Edge;
+     Safari and Firefox get the same from script.js). `strict` keeps small kana (ゃ・っ)
+     and 「ー」 from starting a line. */
+  line-break: strict;
+  word-break: auto-phrase;
+}
+
+/* A phrase too long for the line may still break, so nothing sticks out on small phones */
+p,
+li,
+dd,
+dt,
+h1,
+h2,
+h3,
+summary,
+figcaption {
+  overflow-wrap: break-word;
+}
+
+/* No lonely 1–2 character last line (「す。」「ます。」) */
+p,
+li,
+dd,
+dt,
+summary,
+figcaption {
+  text-wrap: pretty;
+}
+
+/* Headings and lead text split into lines of similar length */
+h1,
+h2,
+h3,
+.lede {
+  text-wrap: balance;
+}
+
+/* Keep a date, a name or a size on one line: <span class="nowrap">10/17〜10/31</span> */
+.nowrap {
+  white-space: nowrap;
 }
 
 img {

@@ -238,3 +238,86 @@ if (slides.length > 0) {
       // Keep the "Coming soon" fallback if Shopify cannot be reached.
     });
 })();
+
+// Japanese line breaks between phrases (文節): 「静かに／開きます。」, not 「静かに開／きます。」.
+// Chrome and Edge do this from styles.css (`word-break: auto-phrase`). Safari and Firefox
+// cannot, so for them we load BudouX's phrase model (budoux-ja.js) and put invisible break
+// points (<wbr>) between phrases. The text itself is not changed.
+(() => {
+  if (!document.documentElement.lang.startsWith("ja")) return;
+  if (window.CSS && CSS.supports("word-break", "auto-phrase")) return;
+
+  const addPhraseBreaks = (model) => {
+    let total = 0;
+    Object.values(model).forEach((table) => Object.values(table).forEach((v) => (total += v)));
+    const score = (group, key) => (model[group] && model[group][key]) || 0;
+
+    // Same scoring as BudouX's parser: a new phrase starts before chars[i] when the score is positive.
+    const boundaries = (chars) => {
+      const out = [];
+      for (let i = 1; i < chars.length; i++) {
+        let s = -total;
+        if (i > 2) s += 2 * (score("UW1", chars[i - 3]) + score("TW1", chars[i - 3] + chars[i - 2] + chars[i - 1]));
+        if (i > 1) {
+          s += 2 * (score("UW2", chars[i - 2]) + score("BW1", chars[i - 2] + chars[i - 1]));
+          s += 2 * score("TW2", chars[i - 2] + chars[i - 1] + chars[i]);
+        }
+        s += 2 * (score("UW3", chars[i - 1]) + score("UW4", chars[i]) + score("BW2", chars[i - 1] + chars[i]));
+        if (i + 1 < chars.length) {
+          s += 2 * (score("UW5", chars[i + 1]) + score("BW3", chars[i] + chars[i + 1]));
+          s += 2 * score("TW3", chars[i - 1] + chars[i] + chars[i + 1]);
+        }
+        if (i + 2 < chars.length) s += 2 * (score("UW6", chars[i + 2]) + score("TW4", chars[i] + chars[i + 1] + chars[i + 2]));
+        if (s > 0) out.push(i);
+      }
+      return out;
+    };
+
+    // Collect the text of each paragraph, list item, heading… so a phrase can run across tags.
+    const isBlock = (el) => !["inline", "contents"].includes(getComputedStyle(el).display);
+    const blocks = new Map();
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (node.parentElement.closest("script, style, noscript, textarea")) continue;
+      let block = node.parentElement;
+      while (block !== document.body && !isBlock(block)) block = block.parentElement;
+      if (!blocks.has(block)) blocks.set(block, []);
+      blocks.get(block).push(node);
+    }
+
+    blocks.forEach((nodes, block) => {
+      const chars = [];
+      const where = []; // for each character: [index of its text node, offset inside it]
+      nodes.forEach((node, k) => {
+        let offset = 0;
+        for (const ch of node.data) {
+          chars.push(ch);
+          where.push([k, offset]);
+          offset += ch.length;
+        }
+      });
+      if (!/[぀-ヿ㐀-鿿]/.test(chars.join(""))) return;
+
+      // Insert from the end so the offsets of earlier break points stay valid.
+      boundaries(chars)
+        .reverse()
+        .forEach((i) => {
+          const [k, offset] = where[i];
+          const node = nodes[k];
+          // Never break inside a .nowrap span; just before it is still a fine place.
+          const nowrap = node.parentElement.closest(".nowrap");
+          if (nowrap && (offset !== 0 || nowrap.firstChild !== node)) return;
+          const before = nowrap || (offset === 0 ? node : node.splitText(offset));
+          before.parentNode.insertBefore(document.createElement("wbr"), before);
+        });
+      block.style.wordBreak = "keep-all";
+    });
+  };
+
+  const script = document.createElement("script");
+  script.src = "budoux-ja.js";
+  script.onload = () => {
+    if (window.BUDOUX_JA_MODEL) addPhraseBreaks(window.BUDOUX_JA_MODEL);
+  };
+  document.head.appendChild(script);
+})();
