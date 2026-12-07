@@ -10,7 +10,7 @@ www.nekomaneki.jp — UNPROLOGUE株式会社の招き猫ブランド「NEKOMANEK
 - `index.html` — トップ（ヒーロー動画 `#movie`、Concept、Size、Story、夢猫プロフィール `#product`、About、NEWS 5件）
 - `news.html` — NEWS 一覧。NEWS を足すときは `index.html` と両方に入れる
 - `about.html` / `shop.html` / `faq.html` / `contact.html` / `account.html` — 下層ページ
-- `guide.html` — 夢猫ガイド（白い招き猫・左手・水引の意味、飾る場所、サイズの選び方、シーン別の贈り方）。AI 検索で多い質問に答えるページ。内容を変えたら下の `<time>` の更新日と JSON-LD の `dateModified` も直す
+- `guide.html` — 夢猫ガイド（梅結びの意味、飾る場所、サイズの選び方、シーン別の贈り方、夢猫が生まれたきっかけ）。AI 検索で多い質問に答えるページ。内容を変えたら下の `<time>` の更新日と JSON-LD の `dateModified` も直す
 - `en.html` — 英語のページ（海外・インバウンド向け）。`index.html` と `hreflang` で対になっている。フッターの文言も英語。価格・サイズ・会社情報を変えたら、ここも直す
 - `styles.css` — 全ページ共通の CSS。スマホ向けの調整は末尾近くの `@media (max-width: 760px)` / `(max-width: 720px)`
 - `script.js` — メニュー、表示アニメーション、Shopify Buy Button の読み込み
