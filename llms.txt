@@ -56,6 +56,8 @@
 - [FAQ](https://www.nekomaneki.jp/faq.html): よくある質問
 - [SHOP](https://www.nekomaneki.jp/shop.html): 夢猫のサイズと価格、購入について
 - [English](https://www.nekomaneki.jp/en.html): 英語のページ（夢猫の意味・サイズ・贈り方・会社情報）
+- [한국어](https://www.nekomaneki.jp/ko.html): 韓国語のページ（英語ページと同じ内容）
+- [简体中文](https://www.nekomaneki.jp/zh.html): 中国語（簡体字）のページ（英語ページと同じ内容）
 - [ABOUT](https://www.nekomaneki.jp/about.html): ブランドと運営会社 UNPROLOGUE株式会社、メンバー紹介
 - [NEWS](https://www.nekomaneki.jp/news.html): キャンペーン、イベント、プレスリリースなどのお知らせ
 - [CONTACT](https://www.nekomaneki.jp/contact.html): お問い合わせ（ご質問・取材・お取り扱い）

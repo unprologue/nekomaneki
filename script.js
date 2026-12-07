@@ -239,6 +239,13 @@ if (slides.length > 0) {
     });
 })();
 
+// Language menu: close it when tapping anywhere else
+document.addEventListener("click", (event) => {
+  document.querySelectorAll(".lang-switch[open]").forEach((menu) => {
+    if (!menu.contains(event.target)) menu.removeAttribute("open");
+  });
+});
+
 // Japanese line breaks between phrases (文節): 「静かに／開きます。」, not 「静かに開／きます。」.
 // Chrome and Edge do this from styles.css (`word-break: auto-phrase`). Safari and Firefox
 // cannot, so for them we load BudouX's phrase model (budoux-ja.js) and put invisible break

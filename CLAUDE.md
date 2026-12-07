@@ -11,7 +11,8 @@ www.nekomaneki.jp — UNPROLOGUE株式会社の招き猫ブランド「NEKOMANEK
 - `news.html` — NEWS 一覧。NEWS を足すときは `index.html` と両方に入れる
 - `about.html` / `shop.html` / `faq.html` / `contact.html` / `account.html` — 下層ページ
 - `guide.html` — 夢猫ガイド（梅結びの意味、飾る場所、サイズの選び方、シーン別の贈り方、夢猫が生まれたきっかけ）。AI 検索で多い質問に答えるページ。内容を変えたら下の `<time>` の更新日と JSON-LD の `dateModified` も直す
-- `en.html` — 英語のページ（海外・インバウンド向け）。`index.html` と `hreflang` で対になっている。フッターの文言も英語。価格・サイズ・会社情報を変えたら、ここも直す
+- `en.html` / `ko.html` / `zh.html` — 英語・韓国語・中国語（簡体字）のページ（海外・インバウンド向け。3つとも同じ構成）。`index.html` と `hreflang` で互いにつながっている。フッターの文言もその言語。価格・サイズ・会社情報を変えたら、3つとも直す
+- ヘッダー右上の言語切り替え（`<details class="lang-switch">`）は全ページにある。ページを足すときはほかのページからコピーし、そのページの言語に `aria-current="true"` を付ける
 - `styles.css` — 全ページ共通の CSS。スマホ向けの調整は末尾近くの `@media (max-width: 760px)` / `(max-width: 720px)`
 - `script.js` — メニュー、表示アニメーション、Shopify Buy Button の読み込み
 - `shopify-config.js` — Shopify 接続設定（ストアドメイン、Storefront トークン、S/M/L の商品 ID、ログイン URL）。トークンと商品 ID が空の間は、サイズカードは「Coming soon」のまま

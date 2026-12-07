@@ -73,6 +73,19 @@ h3,
   text-wrap: balance;
 }
 
+/* Korean breaks between words; Korean and Chinese pages use matching serif fonts */
+html:lang(ko) {
+  --font-jp: "Noto Serif KR", "Shippori Mincho", serif;
+}
+
+html:lang(ko) body {
+  word-break: keep-all;
+}
+
+html:lang(zh-Hans) {
+  --font-jp: "Noto Serif SC", "Shippori Mincho", serif;
+}
+
 /* Keep a date, a name or a size on one line: <span class="nowrap">10/17〜10/31</span> */
 .nowrap {
   white-space: nowrap;
@@ -190,6 +203,67 @@ button {
 .primary-nav a:hover::after,
 .primary-nav a:focus-visible::after {
   transform: scaleX(1);
+}
+
+/* Language menu in the header (日本語 / English / 한국어 / 简体中文) */
+.lang-switch {
+  position: relative;
+  border-top: 0;
+  padding: 0;
+}
+
+.lang-switch summary {
+  list-style: none;
+  padding: 0.35rem 0.15rem;
+  font-family: var(--font-en);
+  font-weight: 400;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--text);
+  opacity: 0.75;
+}
+
+.lang-switch summary::-webkit-details-marker {
+  display: none;
+}
+
+.lang-switch[open] summary,
+.lang-switch summary:hover {
+  opacity: 1;
+}
+
+.lang-switch ul {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 60;
+  min-width: 8.5rem;
+  margin: 0;
+  padding: 0.45rem 0;
+  list-style: none;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 32px rgba(51, 51, 51, 0.08);
+}
+
+.lang-switch a {
+  display: block;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.lang-switch a:hover,
+.lang-switch a[aria-current] {
+  color: var(--accent-deep);
+}
+
+/* Small phones: a little less space between the header icons so the language menu fits */
+@media (max-width: 380px) {
+  .header-inner .header-actions {
+    gap: 0.5rem;
+  }
 }
 
 .header-actions {
