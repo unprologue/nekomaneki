@@ -1719,6 +1719,11 @@ h2 {
   margin: 1.25rem 0 0;
 }
 
+/* Portrait photo: narrower so it doesn't fill the screen */
+.guide-figure--portrait img {
+  max-width: 420px;
+}
+
 /* Two photos side by side (origin story) */
 .guide-photos {
   display: grid;
