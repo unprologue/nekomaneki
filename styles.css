@@ -1714,6 +1714,11 @@ h2 {
   height: auto;
 }
 
+/* A photo placed after the text (mizuhiki) */
+.text-block + .guide-figure {
+  margin: 1.25rem 0 0;
+}
+
 /* Two photos side by side (origin story) */
 .guide-photos {
   display: grid;
