@@ -3,7 +3,8 @@
   --bg-soft: #f6f3f2;
   --bg-warm: #f3eeeb;
   --text: #333333;
-  --muted: #8a8380;
+  --muted: #746d6a;
+  --text-sub: #5b5350;
   --accent: #c48b8b;
   --accent-deep: #a86f6f;
   --line: #e8e2df;
@@ -418,7 +419,7 @@ button {
 
 .section-copy {
   margin: 0;
-  color: var(--muted);
+  color: var(--text-sub);
   font-size: 0.95rem;
   line-height: 2;
 }
@@ -694,22 +695,30 @@ h2 {
   color: #f7f1ec;
   background-color: #6a5248;
   background-image:
-    linear-gradient(180deg, rgba(62, 42, 38, 0.28) 0%, rgba(92, 62, 55, 0.18) 42%, rgba(48, 32, 28, 0.34) 100%),
+    linear-gradient(180deg, rgba(62, 42, 38, 0.52) 0%, rgba(70, 48, 43, 0.38) 28%, rgba(92, 62, 55, 0.2) 55%, rgba(48, 32, 28, 0.36) 100%),
     url("size-yumeneko.jpg");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
-  background-attachment: fixed;
+  /* the shade moves with the section (darker behind the heading); the photo stays still */
+  background-attachment: scroll, fixed;
 }
 
 .size-header h2,
-.size-lead {
+.size-lead,
+.size-header .text-link {
   color: #fbf6f1;
-  text-shadow: 0 8px 24px rgba(40, 24, 20, 0.28);
+  text-shadow: 0 1px 2px rgba(40, 24, 20, 0.35), 0 8px 24px rgba(40, 24, 20, 0.35);
+}
+
+/* Small text over the photo: a soft dark glow keeps it readable on the white cat */
+.size-lead,
+.size-header .text-link {
+  text-shadow: 0 0 10px rgba(40, 24, 20, 0.55), 0 1px 2px rgba(40, 24, 20, 0.45);
 }
 
 .size-lead {
-  color: rgba(255, 247, 240, 0.82);
+  color: rgba(255, 249, 244, 0.96);
 }
 
 .size--page {
@@ -730,7 +739,7 @@ h2 {
 
 .size-lead {
   margin: 0.85rem 0 0;
-  color: rgba(255, 247, 240, 0.82);
+  color: rgba(255, 249, 244, 0.96);
   font-size: 0.92rem;
   letter-spacing: 0.06em;
 }
@@ -840,10 +849,10 @@ h2 {
   margin: 0.7rem 0 0;
   max-width: 16rem;
   font-family: var(--font-en);
-  font-weight: 300;
-  font-size: 0.62rem;
+  font-weight: 400;
+  font-size: 0.66rem;
   letter-spacing: 0.16em;
-  color: var(--muted);
+  color: rgba(58, 46, 42, 0.86);
   line-height: 1.6;
 }
 
@@ -927,7 +936,7 @@ h2 {
 
 .story-copy p {
   margin: 1rem 0 0;
-  color: var(--muted);
+  color: var(--text-sub);
   font-size: 0.95rem;
   line-height: 2;
 }
@@ -1286,8 +1295,8 @@ h2 {
 
 .concept-card-text {
   margin: 0.75rem 0.35rem 0;
-  color: var(--muted);
-  font-size: 0.88rem;
+  color: var(--text-sub);
+  font-size: 0.9rem;
   line-height: 1.95;
 }
 
@@ -1608,20 +1617,32 @@ h2 {
 .page-hero .lede,
 .text-block {
   margin: 1rem 0 0;
-  color: var(--muted);
+  color: var(--text-sub);
   line-height: 2;
 }
 
 .section-block {
-  padding: 2rem 0;
+  padding: 2.5rem 0;
   border-top: 1px solid var(--line);
 }
 
+/* Section heading (Japanese): larger and bolder than the text below it */
 .section-block .section-title {
   margin: 0 0 1rem;
+  font-family: var(--font-jp);
+  font-weight: 600;
+  font-size: clamp(1.12rem, 1rem + 0.5vw, 1.3rem);
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+/* Small English label heading (about.html: INTRODUCTION, COMPANY, MEMBERS) */
+.section-block .section-title--en {
   font-family: var(--font-en);
   font-weight: 400;
   font-size: 0.78rem;
+  line-height: inherit;
   letter-spacing: 0.16em;
 }
 
@@ -1672,8 +1693,8 @@ h2 {
 
 .company-profile dt {
   font-family: var(--font-en);
-  font-weight: 300;
-  font-size: 0.68rem;
+  font-weight: 400;
+  font-size: 0.7rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
@@ -1744,9 +1765,14 @@ h2 {
 
 .guide-scenes dt {
   font-family: var(--font-jp);
-  font-size: 0.86rem;
-  letter-spacing: 0.06em;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
   color: var(--text);
+}
+
+.guide-scenes dd {
+  color: var(--text-sub);
 }
 
 .text-block a,
@@ -1763,7 +1789,7 @@ h2 {
 }
 
 .size-header .text-link {
-  color: rgba(255, 247, 240, 0.82);
+  color: rgba(255, 249, 244, 0.94);
 }
 
 .size-header .text-link:hover {
@@ -1873,23 +1899,59 @@ details:first-of-type {
   border-top: 0;
 }
 
+/* FAQ question: bold, the answer below in a softer color */
 summary {
   cursor: pointer;
-  font-family: var(--font-en);
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
+  font-family: var(--font-jp);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
 }
 
 details p {
-  margin: 0.75rem 0 0;
-  color: var(--muted);
-  font-size: 0.92rem;
-  line-height: 1.9;
+  margin: 0.6rem 0 0;
+  color: var(--text-sub);
+  font-size: 0.95rem;
+  line-height: 1.95;
 }
 
 details p a {
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+/* FAQ (page body only, not the language menu): a small chevron instead of the triangle,
+   so a question that wraps lines up with its first line; the answer sits under the question */
+.page-main details > summary {
+  position: relative;
+  padding-left: 1.5em;
+  list-style: none;
+}
+
+.page-main details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.page-main details > summary::before {
+  content: "";
+  position: absolute;
+  left: 0.2em;
+  top: 0.62em;
+  width: 0.45em;
+  height: 0.45em;
+  border-right: 1.5px solid var(--accent-deep);
+  border-bottom: 1.5px solid var(--accent-deep);
+  transform: rotate(-45deg);
+  transition: transform 0.25s var(--ease);
+}
+
+.page-main details[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.page-main details > p {
+  padding-left: 1.5em;
 }
 
 @media (max-width: 960px) {
@@ -2001,8 +2063,29 @@ details p a {
     gap: 0.35rem;
   }
 
+  /* Phones can't keep the photo fixed; it would be stretched over the whole section and look
+     rough, so it is shown softly blurred behind a shade instead */
   .size {
-    background-attachment: scroll;
+    overflow: hidden;
+    background: #6a5248;
+  }
+
+  .size::before,
+  .size::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+  }
+
+  .size::before {
+    inset: -3rem;
+    background: url("size-yumeneko.jpg") center 30% / cover no-repeat;
+    filter: blur(18px);
+  }
+
+  .size::after {
+    inset: 0;
+    background: linear-gradient(180deg, rgba(62, 42, 38, 0.5) 0%, rgba(92, 62, 55, 0.3) 40%, rgba(48, 32, 28, 0.45) 100%);
   }
 
   .gallery-stage {
