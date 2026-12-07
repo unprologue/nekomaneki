@@ -74,9 +74,11 @@ h3,
   text-wrap: balance;
 }
 
-/* Korean breaks between words; Korean and Chinese pages use matching serif fonts */
+/* Korean breaks between words; Korean and Chinese pages use matching serif fonts,
+   also for the words over the top movie */
 html:lang(ko) {
   --font-jp: "Noto Serif KR", "Shippori Mincho", serif;
+  --font-display: "Cormorant Garamond", "Noto Serif KR", serif;
 }
 
 html:lang(ko) body {
@@ -85,6 +87,7 @@ html:lang(ko) body {
 
 html:lang(zh-Hans) {
   --font-jp: "Noto Serif SC", "Shippori Mincho", serif;
+  --font-display: "Cormorant Garamond", "Noto Serif SC", serif;
 }
 
 /* Keep a date, a name or a size on one line: <span class="nowrap">10/17〜10/31</span> */
@@ -250,9 +253,19 @@ button {
 .lang-switch a {
   display: block;
   padding: 0.5rem 1.1rem;
+  font-family: var(--font-en);
   font-size: 0.85rem;
   white-space: nowrap;
   color: var(--text);
+}
+
+/* Each language name uses a font made for its own letters, the same on every page */
+.lang-switch a:lang(ko) {
+  font-family: "Outfit", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+.lang-switch a:lang(zh-Hans) {
+  font-family: "Outfit", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
 .lang-switch a:hover,
