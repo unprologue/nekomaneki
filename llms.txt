@@ -48,7 +48,7 @@
 ## ページ
 
 - [トップページ](https://www.nekomaneki.jp/): ブランドコンセプト、夢猫のサイズと価格、ストーリー、お知らせ
-- [夢猫ガイド](https://www.nekomaneki.jp/guide.html): 梅結びの意味、サイズの選び方、シーン別の贈り方、夢猫が生まれたきっかけ
+- [夢猫ガイド](https://www.nekomaneki.jp/guide.html): 梅結びの意味、サイズと価格、シーン別の贈り方、夢猫が生まれたきっかけ
 - [FAQ](https://www.nekomaneki.jp/faq.html): よくある質問
 - [SHOP](https://www.nekomaneki.jp/shop.html): 夢猫のサイズと価格、購入について
 - [English](https://www.nekomaneki.jp/en.html): 英語のページ（夢猫の意味・サイズ・贈り方・会社情報）
