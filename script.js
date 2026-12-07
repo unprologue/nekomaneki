@@ -30,17 +30,23 @@ onScroll();
 window.addEventListener("scroll", onScroll, { passive: true });
 
 if (menuToggle && primaryNav) {
+  const menuLabels = {
+    en: ["Open menu", "Close menu"],
+    ko: ["메뉴 열기", "메뉴 닫기"],
+    zh: ["打开菜单", "关闭菜单"],
+  }[document.documentElement.lang.slice(0, 2)] || ["メニューを開く", "メニューを閉じる"];
+
   menuToggle.addEventListener("click", () => {
     const open = primaryNav.classList.toggle("is-open");
     menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
-    menuToggle.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+    menuToggle.setAttribute("aria-label", menuLabels[open ? 1 : 0]);
   });
 
   primaryNav.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
       primaryNav.classList.remove("is-open");
       menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "メニューを開く");
+      menuToggle.setAttribute("aria-label", menuLabels[0]);
     });
   });
 }
