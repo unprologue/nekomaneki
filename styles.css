@@ -1707,10 +1707,9 @@ h2 {
   margin: 0 0 1.25rem;
 }
 
-/* Capped at half the photo's width (1600px) so it stays sharp on high-resolution screens */
+/* Full column width, lined up with the two-photo rows */
 .guide-figure img {
   width: 100%;
-  max-width: 800px;
   height: auto;
 }
 
@@ -1719,9 +1718,11 @@ h2 {
   margin: 1.25rem 0 0;
 }
 
-/* Portrait photo: narrower so it doesn't fill the screen */
-.guide-figure--portrait img {
-  max-width: 420px;
+/* Portrait photo: same width as one photo in a two-photo row (PC) */
+@media (min-width: 761px) {
+  .guide-figure--portrait img {
+    width: calc((100% - 0.75rem) / 2);
+  }
 }
 
 /* Two photos side by side (origin story) */
