@@ -1752,14 +1752,7 @@ h2 {
   margin: 1.25rem 0 0;
 }
 
-/* Portrait photo: same width as one photo in a two-photo row (PC) */
-@media (min-width: 761px) {
-  .guide-figure--portrait img {
-    width: calc((100% - 0.75rem) / 2);
-  }
-}
-
-/* Two photos side by side (origin story) */
+/* Two photos side by side */
 .guide-photos {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
