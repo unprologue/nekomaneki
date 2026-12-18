@@ -15,9 +15,10 @@ www.nekomaneki.jp — UNPROLOGUE株式会社の招き猫ブランド「NEKOMANEK
 - ヘッダー右上の言語切り替え（`<details class="lang-switch">`）は全ページにある。ページを足すときはほかのページからコピーし、そのページの言語に `aria-current="true"` を付ける
 - `styles.css` — 全ページ共通の CSS。文字色は `--text`（見出し）・`--text-sub`（本文）・`--muted`（小さなラベル・日付）。下層ページの `<h2 class="section-title">` は日本語の見出し（大きめ・太め）。英語の小さなラベルにするときは `section-title section-title--en`。スマホ向けの調整は末尾近くの `@media (max-width: 760px)` / `(max-width: 720px)`
 - `script.js` — メニュー、表示アニメーション、Shopify Buy Button の読み込み
-- AI チャット（画面右下の「質問する」。`index.html` / `en.html` / `ko.html` / `zh.html` だけに置いている）
+- AI チャット（画面右下の「質問する」。全ページの `script.js` の次に `<script src="chat-widget.js" defer></script>` がある。ページを足したらこの行も入れる）
   - `chat-widget.js` — チャットの窓。文言（4言語）はファイル上部の `TEXT`。見た目は `styles.css` 末尾の `.nm-chat`
   - `api/chat.js` — Vercel のサーバー側で Claude API（モデル `claude-opus-5-5`）を呼ぶ。答えの材料は `llms.txt` と `faq.html` の FAQ（JSON-LD）。内容を変えたいときはこの2つを直せばチャットにも反映される
+  - 「購入したい」と言われたら、サイズ・数・名前・メールを聞き、お客さまが確認したら hello@unprologue.jp に「【夢猫 購入のご相談】」のメールを送る（返信するとお客さまに届く）。自動送信にはメール送信サービス Resend の鍵を Vercel の環境変数 `RESEND_API_KEY` に入れる。鍵がない間・送れなかったときは、注文内容入りの「メールで送る」ボタン（お客さまのメールアプリが開く）を出す
   - API の鍵は Vercel の環境変数 `ANTHROPIC_API_KEY`（持ち主のアカウントで設定）。**鍵をファイルやコミットに書かない**。鍵がない間は「いまはお答えできません」と表示される
   - `package.json` / `package-lock.json` / `vercel.json` はこのチャット用。`node_modules/` はコミットしない
 - `shopify-config.js` — Shopify 接続設定（ストアドメイン、Storefront トークン、S/M/L の商品 ID、ログイン URL）。トークンと商品 ID が空の間は、サイズカードは「Coming soon」のまま

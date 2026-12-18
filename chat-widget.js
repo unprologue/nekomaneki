@@ -9,8 +9,9 @@
       open: "質問する",
       title: "NEKOMANEKI に質問",
       close: "閉じる",
-      hello: "こんにちは。夢猫のことや、サイズ・価格、贈り物選びなど、なんでも聞いてください。",
-      chips: ["夢猫ってどんな招き猫？", "サイズと価格は？", "開店祝いにおすすめは？"],
+      hello: "こんにちは。夢猫のことや、サイズ・価格、贈り物選び、ご購入のご相談など、なんでも聞いてください。",
+      chips: ["夢猫ってどんな招き猫？", "サイズと価格は？", "開店祝いにおすすめは？", "夢猫を購入したい"],
+      mail: "メールで送る",
       placeholder: "質問を入力",
       send: "送信",
       thinking: "考えています…",
@@ -23,8 +24,9 @@
       open: "Ask us",
       title: "Ask NEKOMANEKI",
       close: "Close",
-      hello: "Hello! Ask me anything about YUMENEKO, sizes and prices, or choosing a gift.",
-      chips: ["What is YUMENEKO?", "Sizes and prices?", "A good gift for a shop opening?"],
+      hello: "Hello! Ask me anything about YUMENEKO, sizes and prices, choosing a gift, or buying one.",
+      chips: ["What is YUMENEKO?", "Sizes and prices?", "A good gift for a shop opening?", "I'd like to buy YUMENEKO"],
+      mail: "Send by email",
       placeholder: "Type your question",
       send: "Send",
       thinking: "Thinking…",
@@ -37,8 +39,9 @@
       open: "질문하기",
       title: "NEKOMANEKI에 질문",
       close: "닫기",
-      hello: "안녕하세요. 유메네코, 사이즈와 가격, 선물 고르기 등 무엇이든 물어보세요.",
-      chips: ["유메네코는 어떤 마네키네코인가요?", "사이즈와 가격은?", "개업 선물로 추천하는 것은?"],
+      hello: "안녕하세요. 유메네코, 사이즈와 가격, 선물 고르기, 구매 상담 등 무엇이든 물어보세요.",
+      chips: ["유메네코는 어떤 마네키네코인가요?", "사이즈와 가격은?", "개업 선물로 추천하는 것은?", "유메네코를 구매하고 싶어요"],
+      mail: "이메일로 보내기",
       placeholder: "질문을 입력하세요",
       send: "보내기",
       thinking: "생각하는 중…",
@@ -51,8 +54,9 @@
       open: "咨询",
       title: "向 NEKOMANEKI 提问",
       close: "关闭",
-      hello: "您好！关于梦猫、尺寸与价格、挑选礼物等，欢迎随时提问。",
-      chips: ["梦猫是什么样的招财猫？", "有哪些尺寸和价格？", "开业贺礼推荐哪款？"],
+      hello: "您好！关于梦猫、尺寸与价格、挑选礼物、购买咨询等，欢迎随时提问。",
+      chips: ["梦猫是什么样的招财猫？", "有哪些尺寸和价格？", "开业贺礼推荐哪款？", "我想购买梦猫"],
+      mail: "通过邮件发送",
       placeholder: "请输入问题",
       send: "发送",
       thinking: "正在思考…",
@@ -171,11 +175,21 @@
     return b;
   }
 
+  // 購入のご相談：お客さまのメールアプリを開くボタン（送り先は hello@unprologue.jp だけ）
+  function mailButton(href) {
+    if (typeof href !== "string" || href.indexOf("mailto:hello@unprologue.jp?") !== 0) return;
+    var a = el("a", "nm-chat__mail", t.mail);
+    a.href = href;
+    log.appendChild(a);
+    log.scrollTop = log.scrollHeight;
+  }
+
   function render() {
     log.textContent = "";
     bubble("assistant", t.hello);
     history.forEach(function (m) {
       bubble(m.role, m.content);
+      if (m.mailto) mailButton(m.mailto);
     });
     chips.hidden = history.length > 0;
   }
@@ -198,7 +212,11 @@
     fetch(ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: history.slice(-10) }),
+      body: JSON.stringify({
+        messages: history.slice(-10).map(function (m) {
+          return { role: m.role, content: m.content };
+        }),
+      }),
     })
       .then(function (res) {
         return res
@@ -213,9 +231,11 @@
       .then(function (r) {
         var reply = r.data && r.data.reply;
         if (r.status === 200 && reply) {
-          history.push({ role: "assistant", content: reply });
+          var item = { role: "assistant", content: reply };
+          if (r.data.mailto) item.mailto = r.data.mailto;
+          history.push(item);
           save();
-          return reply;
+          return item;
         }
         // 答えられなかった質問は履歴から外す（次の質問が送れるように）
         history.pop();
@@ -229,10 +249,12 @@
         save();
         return t.error;
       })
-      .then(function (text) {
+      .then(function (result) {
+        var text = typeof result === "string" ? result : result.content;
         wait.classList.remove("is-waiting");
         wait.textContent = "";
         fillText(wait, text);
+        if (result && result.mailto) mailButton(result.mailto);
         log.scrollTop = log.scrollHeight;
         busy = false;
         sendBtn.disabled = false;

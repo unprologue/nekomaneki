@@ -2478,3 +2478,18 @@ details p a {
     animation: none;
   }
 }
+
+.nm-chat__mail {
+  align-self: flex-start;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: var(--accent-deep);
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nm-chat__mail:hover {
+  background: #96605f;
+}
