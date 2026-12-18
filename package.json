@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "サイトは静的ファイルのみ。これはチャット（api/chat.js）用の部品だけを入れるためのファイル",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  }
+}

@@ -15,6 +15,11 @@ www.nekomaneki.jp — UNPROLOGUE株式会社の招き猫ブランド「NEKOMANEK
 - ヘッダー右上の言語切り替え（`<details class="lang-switch">`）は全ページにある。ページを足すときはほかのページからコピーし、そのページの言語に `aria-current="true"` を付ける
 - `styles.css` — 全ページ共通の CSS。文字色は `--text`（見出し）・`--text-sub`（本文）・`--muted`（小さなラベル・日付）。下層ページの `<h2 class="section-title">` は日本語の見出し（大きめ・太め）。英語の小さなラベルにするときは `section-title section-title--en`。スマホ向けの調整は末尾近くの `@media (max-width: 760px)` / `(max-width: 720px)`
 - `script.js` — メニュー、表示アニメーション、Shopify Buy Button の読み込み
+- AI チャット（画面右下の「質問する」。`index.html` / `en.html` / `ko.html` / `zh.html` だけに置いている）
+  - `chat-widget.js` — チャットの窓。文言（4言語）はファイル上部の `TEXT`。見た目は `styles.css` 末尾の `.nm-chat`
+  - `api/chat.js` — Vercel のサーバー側で Claude API（モデル `claude-opus-5-5`）を呼ぶ。答えの材料は `llms.txt` と `faq.html` の FAQ（JSON-LD）。内容を変えたいときはこの2つを直せばチャットにも反映される
+  - API の鍵は Vercel の環境変数 `ANTHROPIC_API_KEY`（持ち主のアカウントで設定）。**鍵をファイルやコミットに書かない**。鍵がない間は「いまはお答えできません」と表示される
+  - `package.json` / `package-lock.json` / `vercel.json` はこのチャット用。`node_modules/` はコミットしない
 - `shopify-config.js` — Shopify 接続設定（ストアドメイン、Storefront トークン、S/M/L の商品 ID、ログイン URL）。トークンと商品 ID が空の間は、サイズカードは「Coming soon」のまま
 - `tokushoho.html` / `privacy.html` — 法律ページの下書き。【要確認】が残っていて `noindex`、どこからもリンクしていない
 - ヘッダーとフッターは各 HTML に同じものが書かれている。直すときは全ページそろえる
